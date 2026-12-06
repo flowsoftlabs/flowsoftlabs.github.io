@@ -15,14 +15,20 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@500;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 body{margin:0;background:#F4F3EF}
+body{word-break:keep-all;overflow-wrap:break-word}
 a{color:#17181C;text-decoration:none}a:hover{color:#2346D8}
+img{max-width:100%}
+.chip{height:36px;padding:0 16px;border-radius:18px;border:1px solid #D4D2CA;background:transparent;color:#17181C;font:inherit;font-size:14px;font-weight:500;display:flex;align-items:center;box-sizing:border-box;cursor:pointer}
+.chip[aria-pressed="true"]{background:#17181C;border-color:#17181C;color:#fff;font-weight:700}
 @media (max-width: 640px){
 h1{font-size:34px!important;line-height:1.28!important}
 h2{font-size:28px!important}
-section>div,header>div,section,footer{padding-left:20px!important;padding-right:20px!important}
-#contact>div,.cta{padding:32px!important}
+header,section,footer>div{padding-left:20px!important;padding-right:20px!important}
+header{padding-top:12px!important;padding-bottom:12px!important}
+nav a,footer a{display:inline-flex;align-items:center;min-height:44px}
+.chip{height:44px}
+article{padding:24px!important;gap:20px!important}
 }
-img{max-width:100%}
 </style>
 </head>
 <body>
@@ -35,8 +41,8 @@ img{max-width:100%}
 </span>FlowSoftLabs</a>
 <nav style="display: flex; gap: 28px; font-size: 15px; font-weight: 500">
 <a href="/products/" style="color: #2346D8; font-weight: 700">제품</a>
-<a href="/">소개</a>
-<a href="/">문의</a>
+<a href="/#about">소개</a>
+<a href="/#contact">문의</a>
 </nav>
 </header>
 
@@ -44,16 +50,16 @@ img{max-width:100%}
 <p style="margin: 0 0 14px; font-size: 14px; font-weight: 700; letter-spacing: 0.08em; color: #2346D8">PRODUCTS</p>
 <h1 style="margin: 0; font-family: 'IBM Plex Sans KR', sans-serif; font-weight: 700; font-size: 46px; line-height: 1.25; letter-spacing: -0.02em">기록하고 보관하는 앱</h1>
 <p style="margin: 16px 0 0; font-size: 17px; color: #55575F">모두 Google Play에서 받을 수 있어요.</p>
-<div style="display: flex; gap: 8px; margin-top: 28px; flex-wrap: wrap">
-<span style="height: 36px; padding: 0 16px; border-radius: 18px; background: #17181C; color: #fff; font-size: 14px; font-weight: 700; display: flex; align-items: center">전체 6</span>
-<span style="height: 36px; padding: 0 16px; border-radius: 18px; border: 1px solid #D4D2CA; font-size: 14px; font-weight: 500; display: flex; align-items: center; box-sizing: border-box">일상 · 기록 3</span>
-<span style="height: 36px; padding: 0 16px; border-radius: 18px; border: 1px solid #D4D2CA; font-size: 14px; font-weight: 500; display: flex; align-items: center; box-sizing: border-box">업무 3</span>
+<div id="filters" style="display: flex; gap: 8px; margin-top: 28px; flex-wrap: wrap">
+<button type="button" class="chip" data-filter="all" aria-pressed="true">전체 6</button>
+<button type="button" class="chip" data-filter="daily" aria-pressed="false">일상 · 기록 3</button>
+<button type="button" class="chip" data-filter="work" aria-pressed="false">업무 3</button>
 </div>
 </section>
 
 <section style="max-width: 1200px; margin: 0 auto; padding: 0 32px 88px; display: flex; flex-direction: column; gap: 20px">
 
-<article style="background: #FFFFFF; border: 1px solid #E6E4DD; border-radius: 24px; padding: 32px; display: flex; flex-wrap: wrap; gap: 32px; align-items: center">
+<article data-cat="daily" style="background: #FFFFFF; border: 1px solid #E6E4DD; border-radius: 24px; padding: 32px; display: flex; flex-wrap: wrap; gap: 32px; align-items: center">
 <span style="font-family: 'IBM Plex Sans KR', sans-serif; font-size: 15px; font-weight: 700; color: #9A9CA3; width: 28px">01</span>
 <img src="/assets/img/icon-dispure.png" alt="" style="width: 96px; height: 96px; border-radius: 22px; box-shadow: 0 12px 28px rgba(120,80,190,0.22)">
 <div style="flex: 1 1 360px; min-width: 0">
@@ -67,7 +73,7 @@ img{max-width:100%}
 </div>
 </article>
 
-<article style="background: #FFFFFF; border: 1px solid #E6E4DD; border-radius: 24px; padding: 32px; display: flex; flex-wrap: wrap; gap: 32px; align-items: center">
+<article data-cat="work" style="background: #FFFFFF; border: 1px solid #E6E4DD; border-radius: 24px; padding: 32px; display: flex; flex-wrap: wrap; gap: 32px; align-items: center">
 <span style="font-family: 'IBM Plex Sans KR', sans-serif; font-size: 15px; font-weight: 700; color: #9A9CA3; width: 28px">02</span>
 <img src="/assets/img/icon-documentflow.png" alt="" style="width: 96px; height: 96px; border-radius: 22px; box-shadow: 0 12px 28px rgba(23,24,28,0.12)">
 <div style="flex: 1 1 360px; min-width: 0">
@@ -80,7 +86,7 @@ img{max-width:100%}
 </div>
 </article>
 
-<article style="background: #FFFFFF; border: 1px solid #E6E4DD; border-radius: 24px; padding: 32px; display: flex; flex-wrap: wrap; gap: 32px; align-items: center">
+<article data-cat="daily" style="background: #FFFFFF; border: 1px solid #E6E4DD; border-radius: 24px; padding: 32px; display: flex; flex-wrap: wrap; gap: 32px; align-items: center">
 <span style="font-family: 'IBM Plex Sans KR', sans-serif; font-size: 15px; font-weight: 700; color: #9A9CA3; width: 28px">03</span>
 <img src="/assets/img/icon-ledgerflow.png" alt="" style="width: 96px; height: 96px; border-radius: 22px; box-shadow: 0 12px 28px rgba(23,24,28,0.12)">
 <div style="flex: 1 1 360px; min-width: 0">
@@ -93,7 +99,7 @@ img{max-width:100%}
 </div>
 </article>
 
-<article style="background: #FFFFFF; border: 1px solid #E6E4DD; border-radius: 24px; padding: 32px; display: flex; flex-wrap: wrap; gap: 32px; align-items: center">
+<article data-cat="daily" style="background: #FFFFFF; border: 1px solid #E6E4DD; border-radius: 24px; padding: 32px; display: flex; flex-wrap: wrap; gap: 32px; align-items: center">
 <span style="font-family: 'IBM Plex Sans KR', sans-serif; font-size: 15px; font-weight: 700; color: #9A9CA3; width: 28px">04</span>
 <img src="/assets/img/icon-tripflow.png" alt="" style="width: 96px; height: 96px; border-radius: 22px; box-shadow: 0 12px 28px rgba(23,24,28,0.12)">
 <div style="flex: 1 1 360px; min-width: 0">
@@ -106,7 +112,7 @@ img{max-width:100%}
 </div>
 </article>
 
-<article style="background: #FFFFFF; border: 1px solid #E6E4DD; border-radius: 24px; padding: 32px; display: flex; flex-wrap: wrap; gap: 32px; align-items: center">
+<article data-cat="work" style="background: #FFFFFF; border: 1px solid #E6E4DD; border-radius: 24px; padding: 32px; display: flex; flex-wrap: wrap; gap: 32px; align-items: center">
 <span style="font-family: 'IBM Plex Sans KR', sans-serif; font-size: 15px; font-weight: 700; color: #9A9CA3; width: 28px">05</span>
 <img src="/assets/img/icon-estimateflow.png" alt="" style="width: 96px; height: 96px; border-radius: 22px; box-shadow: 0 12px 28px rgba(23,24,28,0.12)">
 <div style="flex: 1 1 360px; min-width: 0">
@@ -119,7 +125,7 @@ img{max-width:100%}
 </div>
 </article>
 
-<article style="background: #FFFFFF; border: 1px solid #E6E4DD; border-radius: 24px; padding: 32px; display: flex; flex-wrap: wrap; gap: 32px; align-items: center">
+<article data-cat="work" style="background: #FFFFFF; border: 1px solid #E6E4DD; border-radius: 24px; padding: 32px; display: flex; flex-wrap: wrap; gap: 32px; align-items: center">
 <span style="font-family: 'IBM Plex Sans KR', sans-serif; font-size: 15px; font-weight: 700; color: #9A9CA3; width: 28px">06</span>
 <img src="/assets/img/icon-specflow.png" alt="" style="width: 96px; height: 96px; border-radius: 22px; box-shadow: 0 12px 28px rgba(23,24,28,0.12)">
 <div style="flex: 1 1 360px; min-width: 0">
@@ -145,5 +151,20 @@ img{max-width:100%}
 </footer>
 
 </div>
+<script>
+(function () {
+  var chips = document.querySelectorAll('#filters .chip');
+  var cards = document.querySelectorAll('article[data-cat]');
+  chips.forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      var f = chip.getAttribute('data-filter');
+      chips.forEach(function (c) { c.setAttribute('aria-pressed', c === chip ? 'true' : 'false'); });
+      cards.forEach(function (card) {
+        card.style.display = (f === 'all' || card.getAttribute('data-cat') === f) ? 'flex' : 'none';
+      });
+    });
+  });
+})();
+</script>
 </body>
 </html>
