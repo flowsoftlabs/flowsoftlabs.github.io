@@ -1,411 +1,152 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="FlowSoftLabs - 일상과 업무를 더 간단하게 만드는 작고 실용적인 Android 앱을 개발합니다.">
-  <link rel="canonical" href="https://flowsoftlabs.github.io/">
-
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="FlowSoftLabs">
-  <meta property="og:title" content="FlowSoftLabs | Simple tools. Better Flow.">
-  <meta property="og:description" content="DISPURE, 제원플로 등 일상과 업무를 더 간단하게 만드는 Android 앱을 만나보세요.">
-  <meta property="og:url" content="https://flowsoftlabs.github.io/">
-
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="FlowSoftLabs | Simple tools. Better Flow.">
-  <meta name="twitter:description" content="DISPURE, 제원플로 등 일상과 업무를 더 간단하게 만드는 Android 앱을 만나보세요.">
-
-  <title>FlowSoftLabs</title>
-
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR", sans-serif;
-      background: #f6f8fb;
-      color: #1f2937;
-      line-height: 1.6;
-    }
-
-    a { color: inherit; }
-
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      background: rgba(255, 255, 255, 0.92);
-      border-bottom: 1px solid #e5e7eb;
-      backdrop-filter: blur(12px);
-    }
-
-    .header-inner {
-      max-width: 1060px;
-      margin: 0 auto;
-      padding: 18px 24px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-    }
-
-    .brand {
-      font-size: 22px;
-      font-weight: 850;
-      color: #2563eb;
-      letter-spacing: -0.4px;
-    }
-
-    .header-links {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .header-link {
-      color: #6b7280;
-      text-decoration: none;
-      font-size: 14px;
-      font-weight: 600;
-    }
-
-    .header-link:hover { color: #2563eb; }
-
-    main {
-      max-width: 1060px;
-      margin: 0 auto;
-      padding: 76px 24px 0;
-    }
-
-    .hero {
-      text-align: center;
-      padding: 54px 0 86px;
-    }
-
-    .hero-badge {
-      display: inline-block;
-      margin-bottom: 18px;
-      padding: 7px 12px;
-      border-radius: 999px;
-      background: #eaf1ff;
-      color: #2563eb;
-      font-size: 13px;
-      font-weight: 750;
-    }
-
-    .hero h1 {
-      font-size: clamp(40px, 7vw, 64px);
-      line-height: 1.08;
-      letter-spacing: -2px;
-      margin-bottom: 22px;
-    }
-
-    .hero h1 span { color: #2563eb; }
-
-    .hero p {
-      max-width: 650px;
-      margin: 0 auto;
-      font-size: 19px;
-      color: #6b7280;
-    }
-
-    .section-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: end;
-      gap: 16px;
-      margin-bottom: 24px;
-    }
-
-    .section-title {
-      font-size: 28px;
-      letter-spacing: -0.5px;
-    }
-
-    .section-subtitle {
-      color: #9ca3af;
-      font-size: 14px;
-    }
-
-    .apps {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 18px;
-    }
-
-    .app-card {
-      display: flex;
-      flex-direction: column;
-      min-height: 230px;
-      padding: 26px;
-      background: #ffffff;
-      border: 1px solid #e5e7eb;
-      border-radius: 20px;
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
-      transition: transform 0.18s ease, box-shadow 0.18s ease;
-    }
-
-    .app-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.08);
-    }
-
-    .app-card {
-      scroll-margin-top: 96px;
-    }
-
-    .app-card:target {
-      border-color: #93b4ff;
-      box-shadow: 0 14px 34px rgba(37, 99, 235, 0.14);
-    }
-
-    .app-top {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      margin-bottom: 16px;
-    }
-
-    .app-icon {
-      width: 46px;
-      height: 46px;
-      display: grid;
-      place-items: center;
-      border-radius: 13px;
-      background: #eff4ff;
-      color: #2563eb;
-      font-size: 22px;
-      font-weight: 800;
-    }
-
-    .app-card h3 {
-      font-size: 20px;
-      letter-spacing: -0.3px;
-    }
-
-    .app-card p {
-      flex: 1;
-      color: #6b7280;
-      font-size: 14px;
-      margin-bottom: 22px;
-    }
-
-    .app-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 38px;
-      padding: 8px 13px;
-      border-radius: 10px;
-      text-decoration: none;
-      font-size: 13px;
-      font-weight: 750;
-      border: 1px solid #dbe3ef;
-      background: #ffffff;
-      color: #374151;
-    }
-
-    .btn:hover {
-      border-color: #9fb9f8;
-      color: #2563eb;
-    }
-
-    .btn-primary {
-      background: #2563eb;
-      border-color: #2563eb;
-      color: #ffffff;
-    }
-
-    .btn-primary:hover {
-      background: #1d4ed8;
-      border-color: #1d4ed8;
-      color: #ffffff;
-    }
-
-    .about {
-      margin-top: 78px;
-      padding: 36px;
-      background: #111827;
-      color: #ffffff;
-      border-radius: 22px;
-    }
-
-    .about h2 {
-      margin-bottom: 12px;
-      font-size: 26px;
-    }
-
-    .about p {
-      max-width: 760px;
-      color: #cbd5e1;
-    }
-
-    .about-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 22px;
-    }
-
-    .about .btn {
-      border-color: #374151;
-      background: #1f2937;
-      color: #e5e7eb;
-    }
-
-    footer {
-      max-width: 1060px;
-      margin: 70px auto 0;
-      padding: 30px 24px 40px;
-      color: #9ca3af;
-      font-size: 13px;
-      border-top: 1px solid #e5e7eb;
-      display: flex;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    footer a {
-      color: #6b7280;
-      text-decoration: none;
-      margin-left: 14px;
-    }
-
-    footer a:hover { color: #2563eb; }
-
-    @media (max-width: 640px) {
-      .header-inner { padding: 16px 18px; }
-      .header-links { gap: 7px; }
-      .header-link { font-size: 13px; }
-      main { padding: 44px 18px 0; }
-      .hero { padding: 34px 0 60px; }
-      .hero h1 { letter-spacing: -1.2px; }
-      .hero p { font-size: 16px; }
-      .section-head { align-items: start; flex-direction: column; gap: 4px; }
-      .apps { grid-template-columns: 1fr; }
-      .about { margin-top: 54px; padding: 28px 22px; }
-      footer { margin-top: 50px; padding: 26px 18px 36px; }
-      footer a { margin-left: 0; margin-right: 12px; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FlowSoftLabs</title>
+<meta name="description" content="정보가 넘쳐나는 세상, 편하게 기록하고 보관하세요. DISPURE · 문서플로 · 장부플로 · 트립플로 · 견적플로 · 제원플로를 만드는 FlowSoftLabs.">
+<meta property="og:title" content="FlowSoftLabs">
+<meta property="og:description" content="정보가 넘쳐나는 세상, 편하게 기록하고 보관하세요. DISPURE · 문서플로 · 장부플로 · 트립플로 · 견적플로 · 제원플로를 만드는 FlowSoftLabs.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://flowsoftlabs.github.io/">
+<meta property="og:image" content="https://flowsoftlabs.github.io/assets/img/icon-dispure.png">
+<link rel="icon" href="/assets/img/icon-dispure.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@500;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F3EF}
+a{color:#17181C;text-decoration:none}a:hover{color:#2346D8}
+@media (max-width: 640px){
+h1{font-size:34px!important;line-height:1.28!important}
+h2{font-size:28px!important}
+section>div,header>div,section,footer{padding-left:20px!important;padding-right:20px!important}
+#contact>div,.cta{padding:32px!important}
+}
+img{max-width:100%}
+@media (max-width: 640px){.icons{grid-template-columns:repeat(3,minmax(0,1fr))!important;row-gap:28px!important}.icons>*{padding-top:0!important}.icons img{width:84px!important;height:84px!important;border-radius:20px!important}}
+</style>
 </head>
-
 <body>
-  <header>
-    <div class="header-inner">
-      <div class="brand">FlowSoftLabs</div>
-      <div class="header-links">
-        <a class="header-link" href="#apps">Apps</a>
-        <a class="header-link" href="#about">About</a>
-        <a class="header-link" href="https://flowsoftlabs.github.io/privacy/">Privacy</a>
-      </div>
-    </div>
-  </header>
+<div style="font-family: 'Noto Sans KR', sans-serif; color: #17181C; background: #F4F3EF; min-height: 100vh">
 
-  <main>
-    <section class="hero">
-      <div class="hero-badge">Independent App Studio</div>
-      <h1>Simple tools.<br>Better <span>Flow.</span></h1>
-      <p>일상과 업무를 더 간단하게 만드는 작고 실용적인 소프트웨어를 개발합니다.</p>
-    </section>
+<header style="max-width: 1200px; margin: 0 auto; padding: 24px 32px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap">
+<a href="/" style="font-family: 'IBM Plex Sans KR', sans-serif; font-weight: 700; font-size: 21px; letter-spacing: -0.01em">FlowSoftLabs</a>
+<nav style="display: flex; gap: 28px; font-size: 15px; font-weight: 500">
+<a href="/products/">제품</a>
+<a href="#about">소개</a>
+<a href="#contact">문의</a>
+</nav>
+</header>
 
-    <section id="apps">
-      <div class="section-head">
-        <h2 class="section-title">Our Apps</h2>
-        <div class="section-subtitle">FlowSoftLabs의 앱을 한곳에서 확인하세요.</div>
-      </div>
+<section style="max-width: 1200px; margin: 0 auto; padding: 72px 32px 40px; text-align: center">
+<h1 style="margin: 0 auto; max-width: 860px; font-family: 'IBM Plex Sans KR', sans-serif; font-weight: 700; font-size: 58px; line-height: 1.2; letter-spacing: -0.03em">정보가 넘쳐나는 세상,<br>편하게 기록하고 보관하세요.</h1>
+<p style="margin: 24px auto 0; max-width: 560px; font-size: 18px; line-height: 1.7; color: #5A5C64">일상과 업무에서 남겨야 할 것들을, 작고 단단한 앱으로 만듭니다.</p>
+<div style="display: flex; gap: 12px; margin-top: 36px; justify-content: center; flex-wrap: wrap">
+<a href="/products/" style="height: 54px; padding: 0 30px; border-radius: 27px; background: #17181C; color: #FFFFFF; font-weight: 700; font-size: 16px; display: flex; align-items: center">앱 모두 보기</a>
+<a href="#contact" style="height: 54px; padding: 0 30px; border-radius: 27px; background: #FFFFFF; font-weight: 700; font-size: 16px; display: flex; align-items: center; box-shadow: 0 1px 2px rgba(23,24,28,0.08)">문의하기</a>
+</div>
+</section>
 
-      <div class="apps">
-        <article class="app-card">
-          <div class="app-top">
-            <div class="app-icon">견</div>
-            <h3>견적플로</h3>
-          </div>
-          <p>견적서 작성과 고객·상품 관리를 위한 간결한 업무 도구입니다.</p>
-          <div class="app-actions">
-            <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.flowsoftlabs.estimateflow" target="_blank" rel="noopener noreferrer">Google Play</a>
-            <a class="btn" href="https://flowsoftlabs.github.io/privacy/" target="_blank" rel="noopener noreferrer">개인정보처리방침</a>
-          </div>
-        </article>
+<section style="max-width: 1200px; margin: 0 auto; padding: 32px 32px 96px">
+<div class="icons" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 20px; align-items: start">
+<a href="/products/dispure/" style="display: flex; flex-direction: column; align-items: center; gap: 14px">
+<img src="/assets/img/icon-dispure.png" alt="" style="width: 132px; height: 132px; border-radius: 30px; box-shadow: 0 18px 40px rgba(120,80,190,0.25)">
+<span style="font-weight: 700; font-size: 16px">DISPURE</span><span style="font-size: 13px; color: #6B6D75; margin-top: -8px">굿즈 기록 · 폰 꾸미기</span></a>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 14px; padding-top: 48px">
+<img src="/assets/img/icon-documentflow.png" alt="" style="width: 132px; height: 132px; border-radius: 30px; box-shadow: 0 18px 40px rgba(23,24,28,0.12)">
+<span style="font-weight: 700; font-size: 16px">문서플로</span><span style="font-size: 13px; color: #6B6D75; margin-top: -8px">문서 뷰어 · PDF 도구</span></div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 14px; padding-top: 12px">
+<img src="/assets/img/icon-ledgerflow.png" alt="" style="width: 132px; height: 132px; border-radius: 30px; box-shadow: 0 18px 40px rgba(23,24,28,0.12)">
+<span style="font-weight: 700; font-size: 16px">장부플로</span><span style="font-size: 13px; color: #6B6D75; margin-top: -8px">수입 · 지출 장부</span></div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 14px; padding-top: 56px">
+<img src="/assets/img/icon-tripflow.png" alt="" style="width: 132px; height: 132px; border-radius: 30px; box-shadow: 0 18px 40px rgba(23,24,28,0.12)">
+<span style="font-weight: 700; font-size: 16px">트립플로</span><span style="font-size: 13px; color: #6B6D75; margin-top: -8px">함께 쓰는 여행 플래너</span></div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 14px; padding-top: 8px">
+<img src="/assets/img/icon-estimateflow.png" alt="" style="width: 132px; height: 132px; border-radius: 30px; box-shadow: 0 18px 40px rgba(23,24,28,0.12)">
+<span style="font-weight: 700; font-size: 16px">견적플로</span><span style="font-size: 13px; color: #6B6D75; margin-top: -8px">견적서 · 고객 관리</span></div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 14px; padding-top: 40px">
+<img src="/assets/img/icon-specflow.png" alt="" style="width: 132px; height: 132px; border-radius: 30px; box-shadow: 0 18px 40px rgba(23,24,28,0.12)">
+<span style="font-weight: 700; font-size: 16px">제원플로</span><span style="font-size: 13px; color: #6B6D75; margin-top: -8px">현장 장비 기록</span></div>
+</div>
+</section>
 
-        <article class="app-card">
-          <div class="app-top">
-            <div class="app-icon">장</div>
-            <h3>장부플로</h3>
-          </div>
-          <p>수입과 지출, 고정 내역과 월간·연간 흐름을 관리하는 로컬 장부 앱입니다.</p>
-          <div class="app-actions">
-            <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.flowsoftlabs.ledgerflow" target="_blank" rel="noopener noreferrer">Google Play</a>
-            <a class="btn" href="https://flowsoftlabs.github.io/privacy/" target="_blank" rel="noopener noreferrer">개인정보처리방침</a>
-          </div>
-        </article>
+<section style="background: #FFFFFF">
+<div style="max-width: 1200px; margin: 0 auto; padding: 96px 32px">
+<h2 style="margin: 0; font-family: 'IBM Plex Sans KR', sans-serif; font-size: 38px; font-weight: 700; letter-spacing: -0.02em">일상을 기록하는 앱</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 20px; margin-top: 36px">
 
-        <article class="app-card" id="specflow">
-          <div class="app-top">
-            <div class="app-icon">제</div>
-            <h3>제원플로</h3>
-          </div>
-          <p>현장에서 실장비와 구성품의 사진·제원을 바로 기록하고, 정리한 자료를 PDF와 Excel로 출력하는 업무 도구입니다.</p>
-          <div class="app-actions">
-            <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.flowsoftlabs.specflow" target="_blank" rel="noopener noreferrer">Google Play</a>
-            <a class="btn" href="https://flowsoftlabs.github.io/privacy/" target="_blank" rel="noopener noreferrer">개인정보처리방침</a>
-          </div>
-        </article>
+<a href="/products/dispure/" style="border-radius: 32px; background: #F1EAFB; padding: 36px; display: flex; gap: 24px; align-items: flex-start">
+<img src="/assets/img/icon-dispure.png" alt="" style="width: 96px; height: 96px; border-radius: 22px; flex: none">
+<div><div style="font-size: 22px; font-weight: 700">DISPURE</div>
+<p style="margin: 8px 0 16px; font-size: 15px; line-height: 1.65; color: #4A4256">모은 굿즈를 기록하고 이타백에 전시해요. 내 굿즈로 잠금화면 · 홈 화면도 꾸며요.</p>
+<span style="font-size: 14px; font-weight: 700; color: #49376A">자세히 보기 →</span></div></a>
 
-        <article class="app-card" id="dispure">
-          <div class="app-top">
-            <div class="app-icon">D</div>
-            <h3>DISPURE</h3>
-          </div>
-          <p>피규어, 아크릴 스탠드, 포토카드 등 내가 모은 굿즈를 작품·캐릭터별로 기록하고 한눈에 감상할 수 있는 컬렉션 앱입니다.</p>
-          <div class="app-actions">
-            <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.flowsoftlabs.dispure" target="_blank" rel="noopener noreferrer">Google Play</a>
-            <a class="btn" href="https://flowsoftlabs.github.io/privacy/dispure.html" target="_blank" rel="noopener noreferrer">개인정보처리방침</a>
-            <a class="btn" href="https://flowsoftlabs.github.io/privacy/dispure-delete-account.html" target="_blank" rel="noopener noreferrer">계정 삭제</a>
-          </div>
-        </article>
+<a href="https://play.google.com/store/apps/details?id=com.flowsoftlabs.ledgerflow" style="border-radius: 32px; background: #E8F5EE; padding: 36px; display: flex; gap: 24px; align-items: flex-start">
+<img src="/assets/img/icon-ledgerflow.png" alt="" style="width: 96px; height: 96px; border-radius: 22px; flex: none">
+<div><div style="font-size: 22px; font-weight: 700">장부플로</div>
+<p style="margin: 8px 0 16px; font-size: 15px; line-height: 1.65; color: #3E4A44">수입과 지출, 고정 내역을 기기 안에 정리하고 월간 · 연간 흐름을 봐요.</p>
+<span style="font-size: 14px; font-weight: 700; color: #0E7A57">Google Play에서 받기 →</span></div></a>
 
-        <article class="app-card">
-          <div class="app-top">
-            <div class="app-icon">트</div>
-            <h3>트립플로</h3>
-          </div>
-          <p>동행자와 여행 일정, 장소와 공동 경비를 함께 정리하는 협업 여행 플래너입니다.</p>
-          <div class="app-actions">
-            <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.flowsoftlabs.tripflow" target="_blank" rel="noopener noreferrer">Google Play</a>
-            <a class="btn" href="https://flowsoftlabs.github.io/privacy/tripflow.html" target="_blank" rel="noopener noreferrer">개인정보처리방침</a>
-            <a class="btn" href="https://flowsoftlabs.github.io/privacy/tripflow-delete-account.html" target="_blank" rel="noopener noreferrer">계정 삭제</a>
-          </div>
-        </article>
-      </div>
-    </section>
+<a href="https://play.google.com/store/apps/details?id=com.flowsoftlabs.tripflow" style="border-radius: 32px; background: #FCEAE3; padding: 36px; display: flex; gap: 24px; align-items: flex-start">
+<img src="/assets/img/icon-tripflow.png" alt="" style="width: 96px; height: 96px; border-radius: 22px; flex: none">
+<div><div style="font-size: 22px; font-weight: 700">트립플로</div>
+<p style="margin: 8px 0 16px; font-size: 15px; line-height: 1.65; color: #51403A">동행자와 일정 · 장소 · 공동 경비를 함께 정리하는 여행 플래너예요.</p>
+<span style="font-size: 14px; font-weight: 700; color: #B83D22">Google Play에서 받기 →</span></div></a>
 
-    <section class="about" id="about">
-      <h2>FlowSoftLabs</h2>
-      <p>
-        FlowSoftLabs는 복잡한 기능을 많이 넣기보다 실제로 자주 사용하는 기능에 집중합니다.
-        업무 도구부터 생활 앱까지, 사용 흐름을 방해하지 않는 작은 소프트웨어를 꾸준히 만듭니다.
-      </p>
-      <div class="about-links">
-        <a class="btn" href="https://flowsoftlabs.github.io/privacy/" target="_blank" rel="noopener noreferrer">개인정보처리방침</a>
-        <a class="btn" href="mailto:flowsoftlabs@gmail.com">문의</a>
-      </div>
-    </section>
-  </main>
+</div>
 
-  <footer>
-    <div>© 2026 FlowSoftLabs</div>
-    <div>
-      <a href="https://flowsoftlabs.github.io/privacy/">Privacy</a>
-      <a href="https://flowsoftlabs.github.io/app-ads.txt">app-ads.txt</a>
-    </div>
-  </footer>
+<h2 style="margin: 72px 0 0; font-family: 'IBM Plex Sans KR', sans-serif; font-size: 38px; font-weight: 700; letter-spacing: -0.02em">일을 덜어 주는 앱</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 20px; margin-top: 36px">
+
+<a href="https://play.google.com/store/apps/details?id=com.flowsoftlabs.documentflow" style="border-radius: 32px; background: #EFECFA; padding: 36px; display: flex; gap: 24px; align-items: flex-start">
+<img src="/assets/img/icon-documentflow.png" alt="" style="width: 96px; height: 96px; border-radius: 22px; flex: none">
+<div><div style="font-size: 22px; font-weight: 700">문서플로</div>
+<p style="margin: 8px 0 16px; font-size: 15px; line-height: 1.65; color: #45415A">HWP · 워드 · 엑셀 · PPT · PDF를 한 앱에서. PDF 병합 · 분할 · 압축, 스캔과 글자 인식까지.</p>
+<span style="font-size: 14px; font-weight: 700; color: #4B3FA8">Google Play에서 받기 →</span></div></a>
+
+<a href="https://play.google.com/store/apps/details?id=com.flowsoftlabs.estimateflow" style="border-radius: 32px; background: #E7EEFA; padding: 36px; display: flex; gap: 24px; align-items: flex-start">
+<img src="/assets/img/icon-estimateflow.png" alt="" style="width: 96px; height: 96px; border-radius: 22px; flex: none">
+<div><div style="font-size: 22px; font-weight: 700">견적플로</div>
+<p style="margin: 8px 0 16px; font-size: 15px; line-height: 1.65; color: #3E4656">견적서를 빠르게 만들고 고객과 상품을 함께 관리해요.</p>
+<span style="font-size: 14px; font-weight: 700; color: #1E5BB8">Google Play에서 받기 →</span></div></a>
+
+<a href="https://play.google.com/store/apps/details?id=com.flowsoftlabs.specflow" style="border-radius: 32px; background: #ECEEF0; padding: 36px; display: flex; gap: 24px; align-items: flex-start">
+<img src="/assets/img/icon-specflow.png" alt="" style="width: 96px; height: 96px; border-radius: 22px; flex: none">
+<div><div style="font-size: 22px; font-weight: 700">제원플로</div>
+<p style="margin: 8px 0 16px; font-size: 15px; line-height: 1.65; color: #434A50">현장에서 장비 사진과 제원을 바로 기록하고 PDF · Excel로 내보내요.</p>
+<span style="font-size: 14px; font-weight: 700; color: #3D5A6C">Google Play에서 받기 →</span></div></a>
+
+</div>
+</div>
+</section>
+
+<section id="about" style="max-width: 1200px; margin: 0 auto; padding: 96px 32px">
+<h2 style="margin: 0; font-family: 'IBM Plex Sans KR', sans-serif; font-size: 38px; font-weight: 700; letter-spacing: -0.02em">만들 때 지키는 것</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 40px; margin-top: 40px">
+<div><div style="font-family: 'IBM Plex Sans KR', sans-serif; font-size: 44px; font-weight: 700; color: #9C998F">01</div><h3 style="margin: 8px 0; font-size: 21px">기기 안에 먼저</h3><p style="margin: 0; font-size: 16px; line-height: 1.7; color: #5A5C64">기록은 내 폰에 먼저 저장해요. 서버가 필요한 기능에서만 로그인해요.</p></div>
+<div><div style="font-family: 'IBM Plex Sans KR', sans-serif; font-size: 44px; font-weight: 700; color: #9C998F">02</div><h3 style="margin: 8px 0; font-size: 21px">꼭 필요한 기능만</h3><p style="margin: 0; font-size: 16px; line-height: 1.7; color: #5A5C64">자주 쓰는 기능을 빠르게. 화면은 단순하게, 버튼은 크게.</p></div>
+<div><div style="font-family: 'IBM Plex Sans KR', sans-serif; font-size: 44px; font-weight: 700; color: #9C998F">03</div><h3 style="margin: 8px 0; font-size: 21px">기록은 지켜요</h3><p style="margin: 0; font-size: 16px; line-height: 1.7; color: #5A5C64">업데이트해도 기록이 사라지지 않게, 백업과 복원을 기본으로 둬요.</p></div>
+</div>
+</section>
+
+<section id="contact" style="max-width: 1200px; margin: 0 auto; padding: 0 32px 72px">
+<div style="background: #17181C; color: #F4F3EF; border-radius: 36px; padding: 56px; display: flex; justify-content: space-between; align-items: center; gap: 32px; flex-wrap: wrap">
+<div>
+<h2 style="margin: 0; font-family: 'IBM Plex Sans KR', sans-serif; font-size: 32px; font-weight: 700; letter-spacing: -0.02em">불편한 점, 바라는 기능을 알려 주세요.</h2>
+<p style="margin: 12px 0 0; font-size: 16px; color: #B9BAC0">보내 주신 의견은 다음 업데이트에 반영해요.</p>
+</div>
+<a href="mailto:flowsoftlabs@gmail.com" style="height: 54px; padding: 0 28px; border-radius: 27px; background: #F4F3EF; color: #17181C; font-weight: 700; font-size: 16px; display: flex; align-items: center">flowsoftlabs@gmail.com</a>
+</div>
+</section>
+
+<footer style="max-width: 1200px; margin: 0 auto; padding: 0 32px 40px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 14px; color: #6B6D75">
+<span>© 2026 FlowSoftLabs</span>
+<div style="display: flex; gap: 20px; flex-wrap: wrap">
+<a href="https://flowsoftlabs.github.io/privacy/" style="color: #6B6D75">개인정보처리방침</a>
+<a href="mailto:flowsoftlabs@gmail.com" style="color: #6B6D75">문의</a>
+</div>
+</footer>
+
+</div>
 </body>
 </html>
