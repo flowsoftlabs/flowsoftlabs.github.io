@@ -42,12 +42,31 @@ nav a,footer a{display:inline-flex;align-items:center;min-height:44px}
 #about h3{font-size:20px}
 li[style*="grid-template-columns: 96px"]{grid-template-columns:64px 40px 1fr!important;gap:12px!important}
 li[style*="grid-template-columns: 96px"] img{width:36px!important;height:36px!important}
-.star{padding:32px 24px!important;border-radius:28px!important}
+.star{padding:32px 24px!important;border-radius:28px!important;gap:28px!important}
 .star h2{font-size:26px!important}
 .star-shots img{width:calc(50% - 6px)!important}
+.star-shots.one img{width:100%!important}
+.star-btns a{height:48px!important;padding:0 20px!important;font-size:15px!important}
 }
+.track{position:relative;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;outline:none;border-radius:40px}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;min-width:0}
+.star{color:#FFFFFF;border-radius:40px;padding:56px;display:flex;flex-wrap:wrap;gap:40px;align-items:center;height:100%;box-sizing:border-box}
+.star-txt{flex:1 1 400px;min-width:0}
+.star h2{margin:28px 0 0;font-family:'IBM Plex Sans KR',sans-serif;font-weight:700;font-size:42px;line-height:1.25;letter-spacing:-0.02em}
+.star p{margin:16px 0 0;font-size:17px;line-height:1.75;max-width:520px}
+.star-btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.star-btns a{height:54px;padding:0 28px;border-radius:27px;font-weight:700;font-size:16px;display:flex;align-items:center}
+.star-btns a.ghost{border:1.5px solid rgba(255,255,255,0.6);color:#FFFFFF}
+.star-btns a:hover{opacity:0.9}
 .star-shots{display:flex;gap:12px;flex:1 1 420px;justify-content:center;min-width:0}
-.star-shots img{width:220px;height:auto;display:block;border-radius:20px;box-shadow:0 18px 36px rgba(40,20,110,0.35)}
+.star-shots img{width:220px;height:auto;display:block;border-radius:20px;box-shadow:0 18px 36px rgba(20,20,40,0.35)}
+.star-shots.one img{width:400px;max-width:100%}
+.car-nav{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:18px}
+.dots{display:flex;gap:8px}
+.dot{width:10px;height:10px;border-radius:5px;border:0;padding:0;background:#CFCDC6;cursor:pointer;transition:width .2s}
+.dot[aria-current]{width:28px;background:#17181C}
+.arrow{width:44px;height:44px;border-radius:22px;border:0;background:#FFFFFF;font-size:18px;cursor:pointer;box-shadow:0 1px 2px rgba(23,24,28,0.08)}
 </style>
 </head>
 <body>
@@ -73,25 +92,138 @@ li[style*="grid-template-columns: 96px"] img{width:36px!important;height:36px!im
 </section>
 
 <section style="max-width: 1200px; margin: 0 auto; padding: 8px 32px 24px">
-<div class="star" style="background: linear-gradient(135deg, #3A2A8C 0%, #6B3FD6 100%); color: #FFFFFF; border-radius: 40px; padding: 56px; display: flex; flex-wrap: wrap; gap: 40px; align-items: center">
-<div style="flex: 1 1 400px; min-width: 0">
+<div class="carousel" aria-roledescription="캐러셀" aria-label="FlowSoftLabs 앱 소개">
+<div class="track" tabindex="0">
+<div class="slide" role="group" aria-roledescription="슬라이드" aria-label="1 / 6 · 문서플로">
+<div class="star" style="background: linear-gradient(135deg, #3A2A8C 0%, #6B3FD6 100%)">
+<div class="star-txt">
 <div style="display: flex; align-items: center; gap: 14px">
 <img src="/assets/img/icon-documentflow.png" alt="" style="width: 64px; height: 64px; border-radius: 16px; box-shadow: 0 8px 20px rgba(0,0,0,0.25)">
-<div><div style="font-size: 13px; font-weight: 700; letter-spacing: 0.06em; color: #D9CCFF">가장 많이 쓰는 앱</div><div style="font-family: 'IBM Plex Sans KR', sans-serif; font-weight: 700; font-size: 24px">문서플로 <span style="font-size: 14px; background: #FFFFFF; color: #3A2A8C; padding: 3px 10px; border-radius: 10px; margin-left: 6px; vertical-align: middle">1.4.2</span></div></div>
+<div><div style="font-size: 13px; font-weight: 700; letter-spacing: 0.06em; color: #ECE6FF">가장 많이 쓰는 앱</div><div style="font-family: 'IBM Plex Sans KR', sans-serif; font-weight: 700; font-size: 24px">문서플로 <span style="font-size: 14px; background: #FFFFFF; color: #3A2A8C; padding: 3px 10px; border-radius: 10px; margin-left: 6px; vertical-align: middle">1.4.2</span></div></div>
 </div>
-<h2 style="margin: 28px 0 0; font-family: 'IBM Plex Sans KR', sans-serif; font-weight: 700; font-size: 42px; line-height: 1.25; letter-spacing: -0.02em">받은 한글 · PDF · 오피스,<br>폰에서 열고 바로 고쳐요</h2>
-<p style="margin: 16px 0 0; font-size: 17px; line-height: 1.75; color: #ECE6FF; max-width: 520px">한글 · 워드 · 엑셀 · PPT 편집, 한글 → PDF 저장, PDF 서명 · 도장 · 가리기까지. 로그인 없이, 편집까지 무료예요.</p>
-<div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px">
-<a href="https://play.google.com/store/apps/details?id=com.flowsoftlabs.documentflow" style="height: 54px; padding: 0 28px; border-radius: 27px; background: #FFFFFF; color: #3A2A8C; font-weight: 700; font-size: 16px; display: flex; align-items: center">Google Play에서 받기</a>
-<a href="/products/documentflow/" style="height: 54px; padding: 0 28px; border-radius: 27px; border: 1.5px solid rgba(255,255,255,0.6); color: #FFFFFF; font-weight: 700; font-size: 16px; display: flex; align-items: center">자세히 보기 →</a>
+<h2>받은 한글 · PDF · 오피스,<br>폰에서 열고 바로 고쳐요</h2>
+<p style="color: #ECE6FF">한글 · 워드 · 엑셀 · PPT 편집, 한글 → PDF 저장, PDF 서명 · 도장 · 가리기까지. 로그인 없이, 편집까지 무료예요.</p>
+<div class="star-btns">
+<a href="https://play.google.com/store/apps/details?id=com.flowsoftlabs.documentflow" style="background: #FFFFFF; color: #3A2A8C">Google Play에서 받기</a>
+<a href="/products/documentflow/" class="ghost">자세히 보기 →</a>
 </div>
 </div>
-<div class="star-shots">
-<img src="/assets/img/documentflow-14-2.jpg" alt="받은 한글 문서를 폰에서 바로 고치는 화면">
-<img src="/assets/img/documentflow-14-7.jpg" alt="PDF 신청서를 채우고 서명하는 화면">
+<div class="star-shots"><img src="/assets/img/documentflow-14-2.jpg" alt="받은 한글 문서를 폰에서 바로 고치는 화면"><img src="/assets/img/documentflow-14-7.jpg" alt="PDF 신청서를 채우고 서명하는 화면"></div>
+</div>
+</div>
+<div class="slide" role="group" aria-roledescription="슬라이드" aria-label="2 / 6 · DISPURE">
+<div class="star" style="background: linear-gradient(135deg, #49376A 0%, #7E5DB8 100%)">
+<div class="star-txt">
+<div style="display: flex; align-items: center; gap: 14px">
+<img src="/assets/img/icon-dispure.png" alt="" style="width: 64px; height: 64px; border-radius: 16px; box-shadow: 0 8px 20px rgba(0,0,0,0.25)">
+<div><div style="font-size: 13px; font-weight: 700; letter-spacing: 0.06em; color: #EEE6FA">일상 · 기록</div><div style="font-family: 'IBM Plex Sans KR', sans-serif; font-weight: 700; font-size: 24px">DISPURE <span style="font-size: 14px; background: #FFFFFF; color: #49376A; padding: 3px 10px; border-radius: 10px; margin-left: 6px; vertical-align: middle">3.0.3</span></div></div>
+</div>
+<h2>모은 굿즈를 기록하고,<br>이타백에 전시해요</h2>
+<p style="color: #EEE6FA">사진 한 장으로 굿즈를 기록하고, 여러 개도 한 번에 등록해요. 내 굿즈로 잠금화면 · 홈 화면까지 꾸며요.</p>
+<div class="star-btns">
+<a href="https://play.google.com/store/apps/details?id=com.flowsoftlabs.dispure" style="background: #FFFFFF; color: #49376A">Google Play에서 받기</a>
+<a href="/products/dispure/" class="ghost">자세히 보기 →</a>
+</div>
+</div>
+<div class="star-shots one"><img src="/assets/img/slide-dispure.jpg" alt="굿즈로 채운 이타백 화면" loading="lazy"></div>
+</div>
+</div>
+<div class="slide" role="group" aria-roledescription="슬라이드" aria-label="3 / 6 · 장부플로">
+<div class="star" style="background: linear-gradient(135deg, #0B5E43 0%, #14936A 100%)">
+<div class="star-txt">
+<div style="display: flex; align-items: center; gap: 14px">
+<img src="/assets/img/icon-ledgerflow.png" alt="" style="width: 64px; height: 64px; border-radius: 16px; box-shadow: 0 8px 20px rgba(0,0,0,0.25)">
+<div><div style="font-size: 13px; font-weight: 700; letter-spacing: 0.06em; color: #DDF3E9">일상 · 기록</div><div style="font-family: 'IBM Plex Sans KR', sans-serif; font-weight: 700; font-size: 24px">장부플로 <span style="font-size: 14px; background: #FFFFFF; color: #0B5E43; padding: 3px 10px; border-radius: 10px; margin-left: 6px; vertical-align: middle">1.3.0</span></div></div>
+</div>
+<h2>카드 문자 붙여 넣으면<br>장부 적기 끝</h2>
+<p style="color: #DDF3E9">가게 · 금액 · 카드를 한 번에 채우고, 확인 화면에서 보고 저장해요. 예산 · 받을 돈 · 홈 위젯까지 기기 안에 정리해요.</p>
+<div class="star-btns">
+<a href="https://play.google.com/store/apps/details?id=com.flowsoftlabs.ledgerflow" style="background: #FFFFFF; color: #0B5E43">Google Play에서 받기</a>
+<a href="/products/ledgerflow/" class="ghost">자세히 보기 →</a>
+</div>
+</div>
+<div class="star-shots one"><img src="/assets/img/slide-ledgerflow.jpg" alt="카드 문자로 지출을 채운 입력 화면" loading="lazy"></div>
+</div>
+</div>
+<div class="slide" role="group" aria-roledescription="슬라이드" aria-label="4 / 6 · 트립플로">
+<div class="star" style="background: linear-gradient(135deg, #A33A22 0%, #D45A36 100%)">
+<div class="star-txt">
+<div style="display: flex; align-items: center; gap: 14px">
+<img src="/assets/img/icon-tripflow.png" alt="" style="width: 64px; height: 64px; border-radius: 16px; box-shadow: 0 8px 20px rgba(0,0,0,0.25)">
+<div><div style="font-size: 13px; font-weight: 700; letter-spacing: 0.06em; color: #FCE7DF">일상 · 기록</div><div style="font-family: 'IBM Plex Sans KR', sans-serif; font-weight: 700; font-size: 24px">트립플로 <span style="font-size: 14px; background: #FFFFFF; color: #A33A22; padding: 3px 10px; border-radius: 10px; margin-left: 6px; vertical-align: middle">2.3.0</span></div></div>
+</div>
+<h2>같이 간 여행,<br>정산은 트립플로가</h2>
+<p style="color: #FCE7DF">누가 얼마 냈는지 적으면 누가 누구에게 얼마 보낼지 알려 줘요. 카드 문자 붙여넣기 · 체크리스트 · 해외여행까지.</p>
+<div class="star-btns">
+<a href="https://play.google.com/store/apps/details?id=com.flowsoftlabs.tripflow" style="background: #FFFFFF; color: #A33A22">Google Play에서 받기</a>
+<a href="/products/tripflow/" class="ghost">자세히 보기 →</a>
+</div>
+</div>
+<div class="star-shots one"><img src="/assets/img/slide-tripflow.jpg" alt="여행 정산과 경비 추가 화면" loading="lazy"></div>
+</div>
+</div>
+<div class="slide" role="group" aria-roledescription="슬라이드" aria-label="5 / 6 · 견적플로">
+<div class="star" style="background: linear-gradient(135deg, #1E3A8A 0%, #2F62C9 100%)">
+<div class="star-txt">
+<div style="display: flex; align-items: center; gap: 14px">
+<img src="/assets/img/icon-estimateflow.png" alt="" style="width: 64px; height: 64px; border-radius: 16px; box-shadow: 0 8px 20px rgba(0,0,0,0.25)">
+<div><div style="font-size: 13px; font-weight: 700; letter-spacing: 0.06em; color: #E2EAFB">업무</div><div style="font-family: 'IBM Plex Sans KR', sans-serif; font-weight: 700; font-size: 24px">견적플로 <span style="font-size: 14px; background: #FFFFFF; color: #1E3A8A; padding: 3px 10px; border-radius: 10px; margin-left: 6px; vertical-align: middle">1.1.0</span></div></div>
+</div>
+<h2>품목만 넣으면<br>합계 · 부가세까지 바로</h2>
+<p style="color: #E2EAFB">견적서를 빠르게 만들고 거래명세서 · 영수증으로 바로 바꿔요. 고객과 상품도 함께 관리해요.</p>
+<div class="star-btns">
+<a href="https://play.google.com/store/apps/details?id=com.flowsoftlabs.estimateflow" style="background: #FFFFFF; color: #1E3A8A">Google Play에서 받기</a>
+<a href="/products/estimateflow/" class="ghost">자세히 보기 →</a>
+</div>
+</div>
+<div class="star-shots one"><img src="/assets/img/slide-estimateflow.jpg" alt="새 견적과 견적서 미리보기 화면" loading="lazy"></div>
+</div>
+</div>
+<div class="slide" role="group" aria-roledescription="슬라이드" aria-label="6 / 6 · 제원플로">
+<div class="star" style="background: linear-gradient(135deg, #33495A 0%, #557185 100%)">
+<div class="star-txt">
+<div style="display: flex; align-items: center; gap: 14px">
+<img src="/assets/img/icon-specflow.png" alt="" style="width: 64px; height: 64px; border-radius: 16px; box-shadow: 0 8px 20px rgba(0,0,0,0.25)">
+<div><div style="font-size: 13px; font-weight: 700; letter-spacing: 0.06em; color: #E6ECF0">업무</div><div style="font-family: 'IBM Plex Sans KR', sans-serif; font-weight: 700; font-size: 24px">제원플로 <span style="font-size: 14px; background: #FFFFFF; color: #33495A; padding: 3px 10px; border-radius: 10px; margin-left: 6px; vertical-align: middle">2.0.0</span></div></div>
+</div>
+<h2>명판 사진 한 장으로<br>장비 제원 기록</h2>
+<p style="color: #E6ECF0">명판을 찍으면 모델명 · 제작번호를 읽고, 부품 교체 이력과 제원표를 PDF · Excel로 정리해요.</p>
+<div class="star-btns">
+<a href="https://play.google.com/store/apps/details?id=com.flowsoftlabs.specflow" style="background: #FFFFFF; color: #33495A">Google Play에서 받기</a>
+<a href="/products/specflow/" class="ghost">자세히 보기 →</a>
+</div>
+</div>
+<div class="star-shots"><img src="/assets/img/specflow-store-1.jpg" alt="명판 인식 결과 화면" loading="lazy"><img src="/assets/img/specflow-store-2.jpg" alt="부품 교체 기록 화면" loading="lazy"></div>
+</div>
+</div>
+</div>
+<div class="car-nav">
+<button type="button" class="arrow" data-dir="-1" aria-label="이전 앱">←</button>
+<div class="dots"><button type="button" class="dot" aria-label="문서플로" aria-current="true"></button><button type="button" class="dot" aria-label="DISPURE"></button><button type="button" class="dot" aria-label="장부플로"></button><button type="button" class="dot" aria-label="트립플로"></button><button type="button" class="dot" aria-label="견적플로"></button><button type="button" class="dot" aria-label="제원플로"></button></div>
+<button type="button" class="arrow" data-dir="1" aria-label="다음 앱">→</button>
 </div>
 </div>
 </section>
+<script>
+(function(){
+var car=document.querySelector('.carousel');if(!car)return;
+var track=car.querySelector('.track'),slides=car.querySelectorAll('.slide'),dots=car.querySelectorAll('.dot');
+var n=slides.length,cur=0,timer=null,paused=false;
+var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function go(i,smooth){cur=(i+n)%n;track.scrollTo({left:slides[cur].offsetLeft,behavior:(smooth===false||reduce)?'auto':'smooth'});mark();}
+function mark(){dots.forEach(function(d,j){if(j===cur)d.setAttribute('aria-current','true');else d.removeAttribute('aria-current');});}
+var t;track.addEventListener('scroll',function(){clearTimeout(t);t=setTimeout(function(){var best=0;slides.forEach(function(sl,j){if(Math.abs(sl.offsetLeft-track.scrollLeft)<Math.abs(slides[best].offsetLeft-track.scrollLeft))best=j;});cur=best;mark();},80);});
+dots.forEach(function(d,j){d.addEventListener('click',function(){go(j);restart();});});
+car.querySelectorAll('.arrow').forEach(function(b){b.addEventListener('click',function(){go(cur+(+b.dataset.dir));restart();});});
+function tick(){if(!paused&&!document.hidden)go(cur+1);}
+function restart(){if(reduce)return;clearInterval(timer);timer=setInterval(tick,6000);}
+['mouseenter','focusin','touchstart'].forEach(function(e){car.addEventListener(e,function(){paused=true;},{passive:true});});
+['mouseleave','focusout'].forEach(function(e){car.addEventListener(e,function(){paused=false;});});
+car.addEventListener('touchend',function(){setTimeout(function(){paused=false;},4000);},{passive:true});
+track.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){go(cur+1);e.preventDefault();}if(e.key==='ArrowLeft'){go(cur-1);e.preventDefault();}});
+restart();
+})();
+</script>
 
 <section style="max-width: 1200px; margin: 0 auto; padding: 72px 32px 96px">
 <div class="icons" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 20px; align-items: start">
